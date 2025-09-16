@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANROEL FRANCISCO - Digital Architect & Brand Visionary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-purple: #8b5cf6;
+            --neon-pink: #ff00ff;
+            --dark-bg: #0a0a0f;
+            --grid-color: rgba(139, 92, 246, 0.2);
+        }
+
+        * {
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+
+        body {
+            background: var(--dark-bg);
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Racing Lines Animation */
+        .racing-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .racing-line {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent);
+            animation: raceDown 3s linear infinite;
+        }
+
+        .racing-line:nth-child(2n) {
+            background: linear-gradient(to bottom, transparent, var(--neon-purple), transparent);
+            animation-duration: 2.5s;
+        }
+
+        .racing-line:nth-child(3n) {
+            background: linear-gradient(to bottom, transparent, var(--neon-pink), transparent);
+            animation-duration: 3.5s;
+        }
+
+        @keyframes raceDown {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 100px));
+                opacity: 0;
+            }
+        }
+
+        /* Neon Effects */
+        .neon-text {
+            color: var(--neon-cyan);
+            text-shadow: 
+                0 0 5px var(--neon-cyan),
+                0 0 10px var(--neon-cyan),
+                0 0 15px var(--neon-cyan),
+                0 0 20px var(--neon-cyan);
+        }
+
+        .neon-border {
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 
+                0 0 10px var(--neon-cyan),
+                inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        .neon-glow {
+            box-shadow: 
+                0 0 20px rgba(139, 92, 246, 0.5),
+                0 0 40px rgba(139, 92, 246, 0.3),
+                0 0 60px rgba(139, 92, 246, 0.1);
+        }
+
+        /* Holographic Cards */
+        .holo-card {
+            background: linear-gradient(135deg, 
+                rgba(139, 92, 246, 0.1) 0%,
+                rgba(0, 255, 255, 0.05) 50%,
+                rgba(255, 0, 255, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .holo-card:hover::before {
+            animation: shimmer 1.5s ease-in-out;
+        }
+
+        .holo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(139, 92, 246, 0.3),
+                0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        /* Typing Animation */
+        .typing {
+            border-right: 2px solid var(--neon-cyan);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: var(--neon-cyan); }
+            51%, 100% { border-color: transparent; }
+        }
+
+        /* Particle System */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Profile Upload Area */
+        .profile-upload {
+            width: 200px;
+            height: 200px;
+            border: 3px dashed var(--neon-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-upload:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            transform: scale(1.05);
+        }
+
+        .profile-upload.has-image {
+            border-style: solid;
+            border-color: var(--neon-cyan);
+        }
+
+        /* Skill Bars with Neon Effect */
+        .skill-bar {
+            background: rgba(139, 92, 246, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 4px;
+            position: relative;
+            transition: width 2s ease;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: skillShine 2s infinite;
+        }
+
+        @keyframes skillShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Navigation */
+        .nav-glass {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        /* Brand Logo Animation */
+        .brand-logo {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: brandPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes brandPulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+
+        /* Scroll Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contact Form Futuristic Style */
+        .cyber-input {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--neon-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            outline: none;
+        }
+
+        .cyber-button {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            border: none;
+            color: var(--dark-bg);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    
+    <!-- Racing Lines -->
+    <div class="racing-lines">
+        <div class="racing-line" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="racing-line" style="left: 20%; animation-delay: 0.5s;"></div>
+        <div class="racing-line" style="left: 30%; animation-delay: 1s;"></div>
+        <div class="racing-line" style="left: 40%; animation-delay: 1.5s;"></div>
+        <div class="racing-line" style="left: 50%; animation-delay: 2s;"></div>
+        <div class="racing-line" style="left: 60%; animation-delay: 0.3s;"></div>
+        <div class="racing-line" style="left: 70%; animation-delay: 0.8s;"></div>
+        <div class="racing-line" style="left: 80%; animation-delay: 1.3s;"></div>
+        <div class="racing-line" style="left: 90%; animation-delay: 1.8s;"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Music Player -->
+    <div id="musicPlayer" class="fixed top-20 right-4 z-50 holo-card p-4 rounded-xl w-80 transform translate-x-full transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-orbitron font-bold text-cyan-400 text-sm">AUDIO SYSTEM</h3>
+            <button onclick="closeMusicPlayer()" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Upload Area -->
+        <div id="musicUploadArea" class="border-2 border-dashed border-purple-400 border-opacity-50 rounded-lg p-6 text-center mb-4 cursor-pointer hover:border-cyan-400 transition-colors music-upload-zone" onclick="triggerMusicUpload()">
+            <input type="file" id="musicUpload" accept="audio/*" multiple style="display: none;" onchange="handleMusicUpload(event)">
+            <svg class="w-8 h-8 text-purple-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+            </svg>
+            <p class="text-purple-400 font-orbitron text-xs font-bold">UPLOAD MUSIC</p>
+            <p class="text-gray-400 text-xs mt-1">MP3, WAV, OGG, M4A, AAC • Max 50MB</p>
+            <p class="text-cyan-400 text-xs mt-2 animate-pulse">DRAG & DROP OR CLICK TO SELECT</p>
+        </div>
+        
+        <!-- Music Controls (Hidden initially) -->
+        <div id="musicControls" class="hidden">
+            <div class="bg-black bg-opacity-30 rounded-lg p-4 mb-4">
+                <div id="trackInfo" class="text-center mb-3">
+                    <p id="trackName" class="font-orbitron text-cyan-400 text-sm font-bold truncate">No Track Loaded</p>
+                    <p id="trackArtist" class="text-gray-400 text-xs">Unknown Artist</p>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="mb-4">
+                    <div class="flex justify-between text-xs text-gray-400 mb-1">
+                        <span id="currentTime">0:00</span>
+                        <span id="totalTime">0:00</span>
+                    </div>
+                    <div class="skill-bar cursor-pointer" onclick="seekMusic(event)">
+                        <div id="musicProgress" class="skill-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Control Buttons -->
+                <div class="flex items-center justify-center space-x-4">
+                    <button onclick="previousTrack()" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+                    
+                    <button id="playPauseBtn" onclick="togglePlayPause()" class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform neon-glow">
+                        <svg id="playIcon" class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pauseIcon" class="w-6 h-6 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    
+                    <button onclick="nextTrack()" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Volume Control -->
+                <div class="flex items-center space-x-3 mt-4">
+                    <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="70" class="flex-1 h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer" onchange="setVolume(this.value)">
+                    <span id="volumeValue" class="text-xs text-gray-400 w-8">70%</span>
+                </div>
+                
+                <!-- Additional Controls -->
+                <div class="flex items-center justify-between mt-4 text-xs">
+                    <button id="shuffleBtn" onclick="toggleShuffle()" class="text-gray-400 hover:text-cyan-400 transition-colors font-orbitron">
+                        SHUFFLE: OFF
+                    </button>
+                    <button id="repeatBtn" onclick="toggleRepeat()" class="text-gray-400 hover:text-purple-400 transition-colors font-orbitron">
+                        REPEAT: OFF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player Toggle Button -->
+    <button id="musicToggle" onclick="toggleMusicPlayer()" class="fixed top-20 right-4 z-40 w-12 h-12 bg-gradient-to-br from-purple-400 to-cyan-600 rounded-full flex items-center justify-center hover:scale-110 transition-all neon-glow">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="font-orbitron font-bold text-2xl brand-logo">
+                    JF_DIGITAL
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-cyan-400 transition-colors uppercase tracking-wider">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors uppercase tracking-wider">About</a>
+                    <a href="#skills" class="text-gray-300 hover:text-cyan-400 transition-colors uppercase tracking-wider">Skills</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-cyan-400 transition-colors uppercase tracking-wider">Portfolio</a>
+                    <a href="#contact" class="text-gray-300 hover:text-cyan-400 transition-colors uppercase tracking-wider">Contact</a>
+                </div>
+                <button class="md:hidden text-cyan-400" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black bg-opacity-90 backdrop-blur-lg">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-300 hover:text-cyan-400 uppercase tracking-wider">Home</a>
+                <a href="#about" class="block py-2 text-gray-300 hover:text-cyan-400 uppercase tracking-wider">About</a>
+                <a href="#skills" class="block py-2 text-gray-300 hover:text-cyan-400 uppercase tracking-wider">Skills</a>
+                <a href="#portfolio" class="block py-2 text-gray-300 hover:text-cyan-400 uppercase tracking-wider">Portfolio</a>
+                <a href="#contact" class="block py-2 text-gray-300 hover:text-cyan-400 uppercase tracking-wider">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="mb-6">
+                        <span class="text-cyan-400 font-orbitron text-sm uppercase tracking-widest">Digital Architect & Brand Visionary</span>
+                    </div>
+                    <h1 class="font-orbitron font-black text-4xl md:text-6xl lg:text-7xl mb-6 glitch">
+                        <span class="neon-text">JANROEL</span><br>
+                        <span class="text-purple-400">FRANCISCO</span>
+                    </h1>
+                    <div class="text-xl md:text-2xl mb-8 text-gray-300">
+                        <span id="typewriter" class="typing"></span>
+                    </div>
+                    <p class="text-lg mb-8 text-gray-400 leading-relaxed max-w-2xl">
+                        Crafting digital experiences that transcend boundaries. Specializing in cutting-edge programming 
+                        solutions and revolutionary brand identities that define the future of digital interaction.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="cyber-button px-8 py-4 rounded-lg font-orbitron">
+                            EXPLORE PORTFOLIO
+                        </button>
+                        <button class="neon-border bg-transparent px-8 py-4 rounded-lg font-orbitron text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all">
+                            DOWNLOAD CV
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Profile Upload Area -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <div class="profile-upload" onclick="triggerFileUpload()">
+                            <input type="file" id="profileUpload" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" style="display: none;" onchange="handleProfileUpload(event)">
+                            <div id="uploadPlaceholder" class="text-center cursor-pointer">
+                                <div class="relative">
+                                    <svg class="w-24 h-24 text-cyan-400 mx-auto mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <div class="absolute -top-2 -right-2 w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center animate-bounce">
+                                        <span class="text-white text-xs font-bold">+</span>
+                                    </div>
+                                </div>
+                                <p class="text-cyan-400 font-orbitron text-xl font-bold mb-2 animate-pulse">CLICK TO UPLOAD</p>
+                                <p class="text-gray-300 font-orbitron text-sm mb-2">YOUR PROFILE IMAGE</p>
+                                <p class="text-purple-400 font-orbitron text-xs">JPG, PNG, GIF • Max 5MB</p>
+                                <div class="mt-4 flex items-center justify-center space-x-2">
+                                    <div class="w-2 h-2 bg-cyan-400 rounded-full animate-ping"></div>
+                                    <span class="text-cyan-400 font-orbitron text-xs">DRAG & DROP READY</span>
+                                    <div class="w-2 h-2 bg-cyan-400 rounded-full animate-ping"></div>
+                                </div>
+                            </div>
+                            <img id="profileImage" class="w-full h-full object-cover rounded-full" style="display: none;">
+                            <div id="uploadOverlay" class="absolute inset-0 bg-black bg-opacity-70 rounded-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer" style="display: none;" onclick="triggerFileUpload()">
+                                <div class="text-center">
+                                    <svg class="w-8 h-8 text-cyan-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                    </svg>
+                                    <p class="text-cyan-400 font-orbitron text-sm font-bold">CHANGE IMAGE</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -inset-4 rounded-full border border-purple-500 opacity-30 animate-pulse"></div>
+                        <div class="absolute -inset-8 rounded-full border border-cyan-400 opacity-20 animate-pulse" style="animation-delay: 0.5s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-4 neon-text">SYSTEM OVERVIEW</h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    Analyzing the core components of a digital architect who bridges the gap between 
+                    innovative programming and revolutionary brand design.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <div class="holo-card p-8 rounded-2xl">
+                        <h3 class="font-orbitron font-bold text-2xl mb-6 text-cyan-400">CORE FUNCTIONS</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full mt-3 animate-pulse"></div>
+                                <div>
+                                    <h4 class="font-semibold text-lg text-purple-400 mb-2">Advanced Programming Architecture</h4>
+                                    <p class="text-gray-400">Developing scalable, efficient, and innovative software solutions using cutting-edge technologies and methodologies.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-2 h-2 bg-purple-400 rounded-full mt-3 animate-pulse"></div>
+                                <div>
+                                    <h4 class="font-semibold text-lg text-cyan-400 mb-2">Brand Identity Engineering</h4>
+                                    <p class="text-gray-400">Crafting compelling visual narratives and brand experiences that resonate in the digital ecosystem.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-2 h-2 bg-pink-400 rounded-full mt-3 animate-pulse"></div>
+                                <div>
+                                    <h4 class="font-semibold text-lg text-pink-400 mb-2">Digital Innovation Strategy</h4>
+                                    <p class="text-gray-400">Merging technical expertise with creative vision to deliver transformative digital experiences.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6 fade-in-up">
+                    <div class="holo-card p-6 text-center rounded-xl">
+                        <div class="text-3xl font-orbitron font-bold text-cyan-400 mb-2">5+</div>
+                        <div class="text-gray-400 text-sm uppercase tracking-wider">Years Active</div>
+                    </div>
+                    <div class="holo-card p-6 text-center rounded-xl">
+                        <div class="text-3xl font-orbitron font-bold text-purple-400 mb-2">100+</div>
+                        <div class="text-gray-400 text-sm uppercase tracking-wider">Projects Deployed</div>
+                    </div>
+                    <div class="holo-card p-6 text-center rounded-xl">
+                        <div class="text-3xl font-orbitron font-bold text-pink-400 mb-2">50+</div>
+                        <div class="text-gray-400 text-sm uppercase tracking-wider">Brands Elevated</div>
+                    </div>
+                    <div class="holo-card p-6 text-center rounded-xl">
+                        <div class="text-3xl font-orbitron font-bold text-cyan-400 mb-2">24/7</div>
+                        <div class="text-gray-400 text-sm uppercase tracking-wider">Innovation Mode</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-4 neon-text">TECHNICAL SPECIFICATIONS</h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    Advanced capabilities and proficiency levels across multiple domains of digital creation.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Programming Skills -->
+                <div class="holo-card p-8 rounded-2xl fade-in-up">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-cyan-400">PROGRAMMING CORE</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">JavaScript/TypeScript</span>
+                                <span class="text-sm text-cyan-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">React/Next.js</span>
+                                <span class="text-sm text-cyan-400">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Node.js/Python</span>
+                                <span class="text-sm text-cyan-400">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Cloud Architecture</span>
+                                <span class="text-sm text-cyan-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Skills -->
+                <div class="holo-card p-8 rounded-2xl fade-in-up">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-purple-400">DESIGN MATRIX</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Brand Identity</span>
+                                <span class="text-sm text-purple-400">98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="98%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">UI/UX Design</span>
+                                <span class="text-sm text-purple-400">94%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="94%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Motion Graphics</span>
+                                <span class="text-sm text-purple-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Creative Direction</span>
+                                <span class="text-sm text-purple-400">96%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="96%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="holo-card p-8 rounded-2xl fade-in-up">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-pink-400">TECH ARSENAL</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Adobe Creative Suite</span>
+                                <span class="text-sm text-pink-400">97%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="97%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Figma/Sketch</span>
+                                <span class="text-sm text-pink-400">93%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="93%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">Git/DevOps</span>
+                                <span class="text-sm text-pink-400">89%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="89%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-300 uppercase tracking-wider">AI/ML Integration</span>
+                                <span class="text-sm text-pink-400">82%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-4 neon-text">PROJECT ARCHIVE</h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    A curated collection of digital innovations and brand transformations that showcase 
+                    the intersection of technology and creative excellence.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="holo-card rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-48 bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <svg class="w-16 h-16 text-white z-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-xl mb-3 text-cyan-400">NEURAL COMMERCE</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            AI-powered e-commerce platform with predictive analytics, real-time personalization, 
+                            and blockchain-secured transactions.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-cyan-400 bg-opacity-20 text-cyan-400 px-2 py-1 rounded text-xs font-orbitron">REACT</span>
+                            <span class="bg-purple-400 bg-opacity-20 text-purple-400 px-2 py-1 rounded text-xs font-orbitron">AI/ML</span>
+                            <span class="bg-pink-400 bg-opacity-20 text-pink-400 px-2 py-1 rounded text-xs font-orbitron">BLOCKCHAIN</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-cyan-400 hover:text-cyan-300 font-orbitron text-sm uppercase tracking-wider">DEPLOY</a>
+                            <a href="#" class="text-gray-400 hover:text-gray-300 font-orbitron text-sm uppercase tracking-wider">SOURCE</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="holo-card rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 via-pink-500 to-cyan-500 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <svg class="w-16 h-16 text-white z-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-xl mb-3 text-purple-400">QUANTUM ANALYTICS</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Real-time data visualization dashboard with quantum computing integration 
+                            for complex pattern recognition and predictive modeling.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-400 bg-opacity-20 text-purple-400 px-2 py-1 rounded text-xs font-orbitron">VUE.JS</span>
+                            <span class="bg-cyan-400 bg-opacity-20 text-cyan-400 px-2 py-1 rounded text-xs font-orbitron">D3.JS</span>
+                            <span class="bg-pink-400 bg-opacity-20 text-pink-400 px-2 py-1 rounded text-xs font-orbitron">QUANTUM</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-orbitron text-sm uppercase tracking-wider">DEPLOY</a>
+                            <a href="#" class="text-gray-400 hover:text-gray-300 font-orbitron text-sm uppercase tracking-wider">SOURCE</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="holo-card rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-48 bg-gradient-to-br from-pink-400 via-cyan-500 to-purple-500 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <svg class="w-16 h-16 text-white z-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-xl mb-3 text-pink-400">CYBER BRAND STUDIO</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Interactive brand identity generator using AI-driven design algorithms 
+                            and real-time collaboration features for creative teams.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-pink-400 bg-opacity-20 text-pink-400 px-2 py-1 rounded text-xs font-orbitron">NEXT.JS</span>
+                            <span class="bg-cyan-400 bg-opacity-20 text-cyan-400 px-2 py-1 rounded text-xs font-orbitron">WEBGL</span>
+                            <span class="bg-purple-400 bg-opacity-20 text-purple-400 px-2 py-1 rounded text-xs font-orbitron">AI DESIGN</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-pink-400 hover:text-pink-300 font-orbitron text-sm uppercase tracking-wider">DEPLOY</a>
+                            <a href="#" class="text-gray-400 hover:text-gray-300 font-orbitron text-sm uppercase tracking-wider">SOURCE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up">
+                <button class="cyber-button px-8 py-4 rounded-lg font-orbitron">
+                    ACCESS FULL ARCHIVE
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-4 neon-text">INITIATE CONNECTION</h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    Ready to collaborate on the next digital revolution? Let's create something extraordinary together.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="fade-in-up">
+                    <div class="holo-card p-8 rounded-2xl">
+                        <h3 class="font-orbitron font-bold text-2xl mb-8 text-cyan-400">COMMUNICATION CHANNELS</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full flex items-center justify-center neon-glow">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-orbitron font-medium text-cyan-400">EMAIL PROTOCOL</p>
+                                    <p class="text-gray-300">janroel.francisco@digital.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-600 rounded-full flex items-center justify-center neon-glow">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-orbitron font-medium text-purple-400">VOICE CHANNEL</p>
+                                    <p class="text-gray-300">+1 (555) CYBER-01</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-cyan-600 rounded-full flex items-center justify-center neon-glow">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-orbitron font-medium text-pink-400">LOCATION NODE</p>
+                                    <p class="text-gray-300">Digital Realm, Cyberspace</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <p class="font-orbitron font-medium mb-4 text-cyan-400">SOCIAL NETWORKS</p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform neon-glow">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform neon-glow">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gradient-to-br from-pink-400 to-cyan-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform neon-glow">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in-up">
+                    <div class="holo-card p-8 rounded-2xl">
+                        <h3 class="font-orbitron font-bold text-2xl mb-8 text-purple-400">TRANSMISSION FORM</h3>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-orbitron font-medium text-cyan-400 mb-2 uppercase tracking-wider">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required 
+                                           class="w-full px-4 py-3 cyber-input rounded-lg placeholder-gray-500 focus:placeholder-gray-400">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-orbitron font-medium text-cyan-400 mb-2 uppercase tracking-wider">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required 
+                                           class="w-full px-4 py-3 cyber-input rounded-lg placeholder-gray-500 focus:placeholder-gray-400">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-orbitron font-medium text-cyan-400 mb-2 uppercase tracking-wider">Email Protocol</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full px-4 py-3 cyber-input rounded-lg placeholder-gray-500 focus:placeholder-gray-400">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-orbitron font-medium text-cyan-400 mb-2 uppercase tracking-wider">Subject Line</label>
+                                <input type="text" id="subject" name="subject" required 
+                                       class="w-full px-4 py-3 cyber-input rounded-lg placeholder-gray-500 focus:placeholder-gray-400">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-orbitron font-medium text-cyan-400 mb-2 uppercase tracking-wider">Message Data</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          class="w-full px-4 py-3 cyber-input rounded-lg placeholder-gray-500 focus:placeholder-gray-400 resize-none"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full cyber-button py-4 px-6 rounded-lg font-orbitron">
+                                TRANSMIT MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-purple-500 border-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="font-orbitron font-bold text-2xl brand-logo mb-4">JF_DIGITAL</div>
+                <p class="text-gray-400 mb-6 font-orbitron">DIGITAL ARCHITECT & BRAND VISIONARY</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="border-t border-purple-500 border-opacity-30 pt-8">
+                    <p class="text-gray-400 text-sm font-orbitron">
+                        © 2024 JANROEL FRANCISCO. ALL SYSTEMS OPERATIONAL. POWERED BY DIGITAL INNOVATION.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Typewriter effect
+        function typeWriter() {
+            const texts = [
+                'Full Stack Developer',
+                'Brand Identity Designer',
+                'Digital Innovation Architect',
+                'Creative Technology Pioneer',
+                'UI/UX Experience Creator'
+            ];
+            let textIndex = 0;
+            let charIndex = 0;
+            const typewriterElement = document.getElementById('typewriter');
+            
+            function type() {
+                if (charIndex < texts[textIndex].length) {
+                    typewriterElement.textContent += texts[textIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 100);
+                } else {
+                    setTimeout(erase, 2000);
+                }
+            }
+            
+            function erase() {
+                if (charIndex > 0) {
+                    typewriterElement.textContent = texts[textIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, 50);
+                } else {
+                    textIndex = (textIndex + 1) % texts.length;
+                    setTimeout(type, 500);
+                }
+            }
+            
+            type();
+        }
+
+        // Trigger file upload
+        function triggerFileUpload() {
+            const fileInput = document.getElementById('profileUpload');
+            if (fileInput) {
+                fileInput.click();
+                showNotification('FILE BROWSER OPENED - SELECT YOUR IMAGE', 'info');
+            } else {
+                showNotification('ERROR: Upload system not found!', 'error');
+            }
+        }
+
+        // Profile upload handler with drag and drop support
+        function handleProfileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                showNotification('FILE SELECTED - PROCESSING...', 'info');
+                processImageFile(file);
+            } else {
+                showNotification('NO FILE SELECTED!', 'error');
+            }
+        }
+
+        function processImageFile(file) {
+            // Validate file type
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                showNotification('INVALID FILE FORMAT! Please upload JPG, PNG, GIF, or WEBP images only.', 'error');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('FILE TOO LARGE! Please upload an image smaller than 5MB.', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const profileImage = document.getElementById('profileImage');
+                    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+                    const uploadOverlay = document.getElementById('uploadOverlay');
+                    const profileUpload = document.querySelector('.profile-upload');
+                    
+                    if (profileImage && uploadPlaceholder && uploadOverlay && profileUpload) {
+                        profileImage.src = e.target.result;
+                        profileImage.style.display = 'block';
+                        uploadPlaceholder.style.display = 'none';
+                        uploadOverlay.style.display = 'flex';
+                        profileUpload.classList.add('has-image');
+                        
+                        // Show success message
+                        showNotification('PROFILE IMAGE UPLOADED SUCCESSFULLY!', 'success');
+                    } else {
+                        showNotification('ERROR: Could not find upload elements!', 'error');
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                    showNotification('ERROR PROCESSING IMAGE! Please try again.', 'error');
+                }
+            };
+            
+            reader.onerror = function() {
+                showNotification('ERROR READING FILE! Please try again.', 'error');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Add drag and drop functionality
+        function setupDragAndDrop() {
+            const uploadArea = document.querySelector('.profile-upload');
+            if (!uploadArea) return;
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight(e) {
+                uploadArea.style.borderColor = 'var(--neon-purple)';
+                uploadArea.style.transform = 'scale(1.05)';
+                uploadArea.style.boxShadow = '0 0 30px rgba(139, 92, 246, 0.8)';
+            }
+
+            function unhighlight(e) {
+                uploadArea.style.borderColor = 'var(--neon-cyan)';
+                uploadArea.style.transform = 'scale(1)';
+                uploadArea.style.boxShadow = '';
+            }
+
+            uploadArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    const file = files[0];
+                    if (file.type.startsWith('image/')) {
+                        processImageFile(file);
+                    } else {
+                        showNotification('PLEASE DROP AN IMAGE FILE!', 'error');
+                    }
+                } else {
+                    showNotification('NO FILES DETECTED!', 'error');
+                }
+            }
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg font-orbitron text-sm font-bold transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500 bg-opacity-20 border border-green-400 text-green-400' :
+                type === 'error' ? 'bg-red-500 bg-opacity-20 border border-red-400 text-red-400' :
+                'bg-cyan-500 bg-opacity-20 border border-cyan-400 text-cyan-400'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(full)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate skill bars
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 300);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'TRANSMITTING...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert(`TRANSMISSION RECEIVED, ${firstName.toUpperCase()}!\n\nYour message has been processed and logged in our quantum database. Expect a response transmission at ${email} within 24 hours.\n\nSTATUS: CONNECTION ESTABLISHED`);
+                event.target.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-cyan-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        });
+
+        // Music Player Variables
+        let currentAudio = null;
+        let playlist = [];
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let isShuffleOn = false;
+        let repeatMode = 'off'; // 'off', 'one', 'all'
+
+        // Music Player Functions
+        function toggleMusicPlayer() {
+            const musicPlayer = document.getElementById('musicPlayer');
+            const musicToggle = document.getElementById('musicToggle');
+            
+            if (musicPlayer.style.transform === 'translateX(0px)') {
+                musicPlayer.style.transform = 'translateX(100%)';
+                musicToggle.style.transform = 'translateX(0)';
+            } else {
+                musicPlayer.style.transform = 'translateX(0)';
+                musicToggle.style.transform = 'translateX(-320px)';
+            }
+        }
+
+        function closeMusicPlayer() {
+            const musicPlayer = document.getElementById('musicPlayer');
+            const musicToggle = document.getElementById('musicToggle');
+            musicPlayer.style.transform = 'translateX(100%)';
+            musicToggle.style.transform = 'translateX(0)';
+        }
+
+        function triggerMusicUpload() {
+            const fileInput = document.getElementById('musicUpload');
+            if (fileInput) {
+                fileInput.click();
+                showNotification('SELECT AUDIO FILES TO UPLOAD', 'info');
+            }
+        }
+
+        function handleMusicUpload(event) {
+            const files = Array.from(event.target.files);
+            if (files.length === 0) return;
+
+            showNotification(`PROCESSING ${files.length} AUDIO FILE(S)...`, 'info');
+
+            let validFiles = 0;
+            files.forEach((file, index) => {
+                // Check if it's an audio file
+                if (file.type.startsWith('audio/') || file.name.match(/\.(mp3|wav|ogg|m4a|aac|flac)$/i)) {
+                    // Validate file size (max 50MB)
+                    if (file.size > 50 * 1024 * 1024) {
+                        showNotification(`FILE TOO LARGE: ${file.name} (Max 50MB)`, 'error');
+                        return;
+                    }
+
+                    const audioUrl = URL.createObjectURL(file);
+                    const trackName = file.name.replace(/\.[^/.]+$/, "");
+                    
+                    playlist.push({
+                        name: trackName,
+                        artist: 'Local File',
+                        url: audioUrl,
+                        file: file
+                    });
+
+                    validFiles++;
+
+                    // Load first track automatically
+                    if (validFiles === 1) {
+                        loadTrack(playlist.length - 1);
+                    }
+                } else {
+                    showNotification(`INVALID AUDIO FILE: ${file.name}`, 'error');
+                }
+            });
+
+            if (validFiles > 0) {
+                document.getElementById('musicControls').classList.remove('hidden');
+                document.getElementById('musicUploadArea').style.display = 'none';
+                showNotification(`${validFiles} TRACK(S) LOADED SUCCESSFULLY!`, 'success');
+                
+                // Reset file input
+                event.target.value = '';
+            } else {
+                showNotification('NO VALID AUDIO FILES FOUND!', 'error');
+            }
+        }
+
+        function loadTrack(index) {
+            if (index < 0 || index >= playlist.length) return;
+
+            currentTrackIndex = index;
+            const track = playlist[index];
+
+            // Clean up previous audio
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.removeEventListener('loadedmetadata', updateMetadata);
+                currentAudio.removeEventListener('timeupdate', updateProgress);
+                currentAudio.removeEventListener('ended', handleTrackEnd);
+                currentAudio.removeEventListener('error', handleAudioError);
+                currentAudio = null;
+            }
+
+            try {
+                currentAudio = new Audio(track.url);
+                currentAudio.volume = document.getElementById('volumeSlider').value / 100;
+                currentAudio.preload = 'metadata';
+
+                document.getElementById('trackName').textContent = track.name;
+                document.getElementById('trackArtist').textContent = track.artist;
+
+                // Event listeners
+                currentAudio.addEventListener('loadedmetadata', updateMetadata);
+                currentAudio.addEventListener('timeupdate', updateProgress);
+                currentAudio.addEventListener('ended', handleTrackEnd);
+                currentAudio.addEventListener('error', handleAudioError);
+                currentAudio.addEventListener('canplay', () => {
+                    showNotification(`TRACK READY: ${track.name}`, 'success');
+                });
+
+                updatePlayPauseButton();
+            } catch (error) {
+                showNotification(`ERROR LOADING TRACK: ${track.name}`, 'error');
+                console.error('Audio loading error:', error);
+            }
+        }
+
+        function updateMetadata() {
+            if (currentAudio && currentAudio.duration) {
+                document.getElementById('totalTime').textContent = formatTime(currentAudio.duration);
+            }
+        }
+
+        function handleAudioError(e) {
+            showNotification('AUDIO PLAYBACK ERROR - TRY ANOTHER FILE', 'error');
+            console.error('Audio error:', e);
+            isPlaying = false;
+            updatePlayPauseButton();
+        }
+
+        function togglePlayPause() {
+            if (!currentAudio) return;
+
+            if (isPlaying) {
+                currentAudio.pause();
+                isPlaying = false;
+            } else {
+                currentAudio.play().then(() => {
+                    isPlaying = true;
+                }).catch(error => {
+                    showNotification('PLAYBACK ERROR - CHECK AUDIO FORMAT', 'error');
+                    console.error('Audio playback error:', error);
+                });
+            }
+            updatePlayPauseButton();
+        }
+
+        function updatePlayPauseButton() {
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+
+            if (isPlaying) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+        }
+
+        function previousTrack() {
+            if (playlist.length === 0) return;
+
+            let newIndex;
+            if (isShuffleOn) {
+                newIndex = Math.floor(Math.random() * playlist.length);
+            } else {
+                newIndex = currentTrackIndex - 1;
+                if (newIndex < 0) newIndex = playlist.length - 1;
+            }
+
+            loadTrack(newIndex);
+            if (isPlaying) {
+                currentAudio.play();
+            }
+        }
+
+        function nextTrack() {
+            if (playlist.length === 0) return;
+
+            let newIndex;
+            if (isShuffleOn) {
+                newIndex = Math.floor(Math.random() * playlist.length);
+            } else {
+                newIndex = currentTrackIndex + 1;
+                if (newIndex >= playlist.length) newIndex = 0;
+            }
+
+            loadTrack(newIndex);
+            if (isPlaying) {
+                currentAudio.play();
+            }
+        }
+
+        function handleTrackEnd() {
+            isPlaying = false;
+            updatePlayPauseButton();
+
+            if (repeatMode === 'one') {
+                currentAudio.currentTime = 0;
+                currentAudio.play();
+                isPlaying = true;
+                updatePlayPauseButton();
+            } else if (repeatMode === 'all' || currentTrackIndex < playlist.length - 1) {
+                nextTrack();
+            }
+        }
+
+        function updateProgress() {
+            if (!currentAudio) return;
+
+            const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+            document.getElementById('musicProgress').style.width = progress + '%';
+            document.getElementById('currentTime').textContent = formatTime(currentAudio.currentTime);
+        }
+
+        function seekMusic(event) {
+            if (!currentAudio) return;
+
+            const progressBar = event.currentTarget;
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const percentage = clickX / rect.width;
+            
+            currentAudio.currentTime = percentage * currentAudio.duration;
+        }
+
+        function setVolume(value) {
+            if (currentAudio) {
+                currentAudio.volume = value / 100;
+            }
+            document.getElementById('volumeValue').textContent = value + '%';
+        }
+
+        function toggleShuffle() {
+            isShuffleOn = !isShuffleOn;
+            const shuffleBtn = document.getElementById('shuffleBtn');
+            shuffleBtn.textContent = `SHUFFLE: ${isShuffleOn ? 'ON' : 'OFF'}`;
+            shuffleBtn.style.color = isShuffleOn ? 'var(--neon-cyan)' : '';
+        }
+
+        function toggleRepeat() {
+            const modes = ['off', 'all', 'one'];
+            const currentIndex = modes.indexOf(repeatMode);
+            repeatMode = modes[(currentIndex + 1) % modes.length];
+            
+            const repeatBtn = document.getElementById('repeatBtn');
+            repeatBtn.textContent = `REPEAT: ${repeatMode.toUpperCase()}`;
+            
+            if (repeatMode === 'off') {
+                repeatBtn.style.color = '';
+            } else if (repeatMode === 'all') {
+                repeatBtn.style.color = 'var(--neon-purple)';
+            } else {
+                repeatBtn.style.color = 'var(--neon-pink)';
+            }
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        // Keyboard shortcuts for music player
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            switch(e.code) {
+                case 'Space':
+                    e.preventDefault();
+                    togglePlayPause();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    previousTrack();
+                    break;
+                case 'ArrowRight':
+                    e.preventDefault();
+                    nextTrack();
+                    break;
+                case 'KeyM':
+                    e.preventDefault();
+                    toggleMusicPlayer();
+                    break;
+            }
+        });
+
+        // Setup drag and drop for music files
+        function setupMusicDragAndDrop() {
+            const musicUploadArea = document.getElementById('musicUploadArea');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                musicUploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                musicUploadArea.addEventListener(eventName, highlightMusicDrop, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                musicUploadArea.addEventListener(eventName, unhighlightMusicDrop, false);
+            });
+
+            function highlightMusicDrop(e) {
+                musicUploadArea.style.borderColor = 'var(--neon-cyan)';
+                musicUploadArea.style.backgroundColor = 'rgba(0, 255, 255, 0.1)';
+            }
+
+            function unhighlightMusicDrop(e) {
+                musicUploadArea.style.borderColor = '';
+                musicUploadArea.style.backgroundColor = '';
+            }
+
+            musicUploadArea.addEventListener('drop', handleMusicDrop, false);
+
+            function handleMusicDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    // Create a fake event object for handleMusicUpload
+                    const fakeEvent = {
+                        target: {
+                            files: files,
+                            value: ''
+                        }
+                    };
+                    handleMusicUpload(fakeEvent);
+                }
+            }
+        }
+
+        // Initialize everything on page load
+        window.addEventListener('load', () => {
+            createParticles();
+            typeWriter();
+            setupDragAndDrop();
+            setupMusicDragAndDrop();
+            
+            // Trigger initial animations
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in-up').forEach((el, index) => {
+                    setTimeout(() => {
+                        if (el.getBoundingClientRect().top < window.innerHeight) {
+                            el.classList.add('visible');
+                        }
+                    }, index * 100);
+                });
+            }, 500);
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.holo-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fe38c09206fec3',t:'MTc1ODAwMzI0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
